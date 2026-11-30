@@ -238,6 +238,7 @@ Revisé dos skills de diseño populares, [Impeccable](https://github.com/pbakaus
 | bitacora | — (línea remanso, paleta bosque; luz para las luces de hábitos y pausa) | v0.33.0 | ejercicios entre sesiones de terapia (16-11-2026), pacientes y psicóloga guía. La 1.0 (línea luz) quedó en la rama `v1.0`; el rediseño 2.0 (24-11-2026, paciente al centro) dio origen a la línea remanso. |
 | afinador | — (línea luz sobre base.css verde, como pausa) | v0.25.0 | afinador de guitarra (17-11-2026): las seis cuerdas como luces menta que se encienden al quedar afinadas; medidor de cents y hoja de afinaciones propios en `src/estilos.css` |
 | proyecto-politico (web) | petróleo, línea panel2 | v0.27.0 | datos públicos de política en Chile (20-11-2026), pública; sección Gastos con tarjetas tocables que bajan un nivel (`.nodos`/`.nodo`) y barra apilada (`.apilada`) en `src/estilos.css`: candidatas a subir a panel2 |
+| club-natacion | línea club (paleta marea) para alumnos; petróleo, línea panel2 para la administración | v0.36.0 | demo para un club de natación (30-11-2026), dos páginas: `index.html` (club) y `admin.html` (panel2). La app de miembros de la línea club es una maqueta en un teléfono: la app real (pestañas abajo, tarjeta de clase con «Voy / No voy», chips de estado) es propia del proyecto (`src/alumno/estilos.css`, prefijo `a-`), candidata a subir a la línea club |
 
 ### Fuera de la biblioteca (por decidir)
 
