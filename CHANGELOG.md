@@ -1,5 +1,11 @@
 # Cambios
 
+## v0.25.1 — 2026-12-03
+
+Parche sobre v0.25.0 (rama `v0.25.x`), para el monitor de precios sin traer las versiones siguientes.
+
+- **`GraficoLinea` con `escala`** (`{ paso, tramos }`) y la función **`escalaFija`**: varios gráficos con la misma amplitud en el eje Y, cada uno desde donde le toca (p. ej. 4 tramos de $1.000). Si la variación no cabe, el paso crece y `ampliada` lo dice, para avisarlo. Sin `escala`, todo sigue igual. Pedido de Etex: $5 de diferencia se veían tan grandes como $2.000.
+
 ## v0.25.0 — 2026-11-12
 
 - **Modo oscuro del acento verde, más claro y en gris neutro.** El anterior (`#0f1210` de fondo, casi negro con tinte verde) se veía demasiado intenso y el tinte verde de los grises, extraño. Ahora fondo `#1b1c1e`, tarjetas `#232427`, campos `#2c2d30`, con texto, bordes, grilla y ejes en grises sin tinte. El verde del acento baja un poco su brillo (`#5fd885` → `#66d48c`) y «bueno» lo sigue. Contraste verificado: el texto más tenue da 5,1:1 sobre los campos. Elegido entre tres variantes (A, B, C de más oscura a más clara) probando en el monitor de precios.

@@ -104,6 +104,16 @@ interface PropsLinea {
   etiquetaFinal?: boolean;
   /** Cantidad de marcas del eje Y (por defecto 5). */
   marcas?: number;
+  /**
+   * Misma amplitud en varios gráficos: cada uno parte donde le toca, pero todos abarcan `tramos` tramos de `paso` (p. ej.
+   * 4 de $1.000), así una diferencia de $5 no se ve tan grande como una de $2.000. Ver `escalaFija`.
+   */
+  escala?: EscalaFija;
+}
+
+export interface EscalaFija {
+  paso: number;
+  tramos: number;
 }
 
 function TooltipLinea({ active, payload, label, series, formato, textoSinRespaldo }: {
@@ -152,10 +162,38 @@ function escalaRedonda(datos: Record<string, unknown>[], claves: string[], marca
   return { ticks };
 }
 
-export function GraficoLinea({ titulo, nota, acciones, alto = 200, datos, series, formato, formatoEje, cargando, desdeCero, escalonado, textoSinRespaldo = "Dato sin respaldo", cifra, tope, area, etiquetaFinal, marcas = 5 }: PropsLinea) {
+/**
+ * Marcas de un eje de amplitud fija (`tramos` × `paso`), centrado en los valores y en múltiplos del paso (o de medio paso,
+ * si con múltiplos enteros no caben). Si la variación no cabe, el paso crece (×2, ×5, ×10…) y `ampliada` es true: conviene
+ * avisarlo junto al gráfico, porque ya no se compara a simple vista con los demás.
+ */
+export function escalaFija(valores: (number | null | undefined)[], { paso, tramos }: EscalaFija): { ticks: number[]; paso: number; ampliada: boolean } | undefined {
+  const v = valores.filter((x): x is number => typeof x === "number");
+  if (!v.length || !(paso > 0) || !(tramos > 0)) return undefined;
+  const min = Math.min(...v);
+  const max = Math.max(...v);
+  for (let potencia = 1; potencia < 1e9; potencia *= 10) {
+    for (const multiplo of [1, 2, 5]) {
+      const p = paso * multiplo * potencia;
+      for (const base of [p, p / 2]) {
+        const desde = Math.max(0, Math.round(((min + max) / 2 - (p * tramos) / 2) / base) * base);
+        // El redondeo puede dejar fuera un extremo: se prueban también las posiciones vecinas
+        const cabe = [desde, desde - base, desde + base].find((d) => d >= 0 && d <= min && d + p * tramos >= max);
+        if (cabe != null) return { ticks: Array.from({ length: tramos + 1 }, (_, i) => cabe + i * p), paso: p, ampliada: p !== paso };
+      }
+    }
+  }
+  return undefined;
+}
+
+export function GraficoLinea({ titulo, nota, acciones, alto = 200, datos, series, formato, formatoEje, cargando, desdeCero, escalonado, textoSinRespaldo = "Dato sin respaldo", cifra, tope, area, etiquetaFinal, marcas = 5, escala: fija }: PropsLinea) {
   const id = useId();
   const unSoloPunto = datos.length === 1;
-  const escala = desdeCero ? undefined : escalaRedonda(datos, series.map((s) => s.clave), marcas);
+  const escala = desdeCero
+    ? undefined
+    : fija
+      ? escalaFija(datos.flatMap((d) => series.map((s) => d[s.clave] as number | null | undefined)), fija)
+      : escalaRedonda(datos, series.map((s) => s.clave), marcas);
   const ultimoIndice = (clave: string) => datos.findLastIndex((d) => typeof d[clave] === "number");
   return (
     <figure className={`grafico ${cifra != null ? "con-cifra" : ""} ${cargando && datos.length ? "cargando-suave" : ""}`} style={{ margin: 0 }}>
