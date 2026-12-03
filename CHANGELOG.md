@@ -1,5 +1,9 @@
 # Cambios
 
+## Sin publicar
+
+- **`GraficoLinea` con `escala` y `escalaFija`** (de v0.25.1): varios gráficos con la misma amplitud en el eje Y.
+
 ## v0.36.0 — 2026-11-27
 
 - **`Selector` (línea consola) para escribir y filtrar.** Al abrirlo, el texto del botón pasa a ser un campo (`role="combobox"`) con lo elegido como placeholder; lo escrito filtra la lista sin distinguir mayúsculas ni tildes, palabra por palabra («pa pro» calza con panel-proyectos), y resalta en el acento la parte que calza. Flechas y Enter eligen, Escape cierra y devuelve el foco; escribir con el botón enfocado lo abre ya filtrando. Si nada calza, `.co-menu-vacio` lo dice. Clases nuevas: `.co-selector-buscando`, `.co-selector-entrada`, `.co-menu-vacio` y `mark` dentro de `.co-menu-texto`. `buscar={false}` vuelve a la lista sin campo (saltar por letra). Pedido para que los selects funcionen como los de otras apps.
@@ -96,6 +100,12 @@ Piezas de la línea consola para conversar con Claude desde el panel de proyecto
 - **Cuatro maneras de encender una luz** (línea luz), pedidas para la app de hábitos e inspiradas en la pantalla de carga de los Xiaomi: `destello` (la de siempre, por defecto), `pulsos` (tres ondas suaves que se alejan y el color que entra a latidos), `carga` (un arco brillante con una punta de luz da la vuelta mientras el color sube desde abajo) y `completa` (la carga y, al cerrar el círculo, dos pulsos). `Luz` recibe `encendido`; para muestras sin `Luz`, `claseLuz` y `CapasEncendido`. Listas y textos en `ENCENDIDOS_LUZ`, `NOMBRES_ENCENDIDO_LUZ`, `NOTAS_ENCENDIDO_LUZ` y `DURACION_ENCENDIDO_LUZ`. Clases `.l-encendido-<forma>` y capas `.l-efecto` (`.l-onda`, `.l-arco`, `.l-punta`). Sin `encendido`, todo se ve igual que antes. Con «reducir movimiento», la luz se prende sin animación.
 - `Luz` ya no limpia `.l-destellando` con `onAnimationEnd`, sino con un reloj según la duración de cada encendido; apagar corta la animación.
 - **Vitrina**: selector «Encendido» en «Fondo y orden» de la página de la línea luz.
+
+## v0.25.1 — 2026-12-03
+
+Parche sobre v0.25.0 (rama `v0.25.x`), para el monitor de precios sin traer las versiones siguientes.
+
+- **`GraficoLinea` con `escala`** (`{ paso, tramos }`) y la función **`escalaFija`**: varios gráficos con la misma amplitud en el eje Y, cada uno desde donde le toca (p. ej. 4 tramos de $1.000). Si la variación no cabe, el paso crece y `ampliada` lo dice, para avisarlo. Sin `escala`, todo sigue igual. Pedido de Etex: $5 de diferencia se veían tan grandes como $2.000.
 
 ## v0.25.0 — 2026-11-12
 

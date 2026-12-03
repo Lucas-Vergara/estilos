@@ -223,7 +223,7 @@ Revisé dos skills de diseño populares, [Impeccable](https://github.com/pbakaus
 
 | Proyecto | Acento | Versión | Notas |
 |---|---|---|---|
-| monitor Sodimac (etex/monitor-materiales/web) | verde | v0.25.0 | origen de la biblioteca; de aquí salieron el arreglo de leyendas (v0.12.1), el pulido de escritorio (v0.13.0) y el de menos ruido (v0.14.0) |
+| monitor Sodimac (etex/monitor-materiales/web) | verde | v0.25.1 | origen de la biblioteca; de aquí salieron el arreglo de leyendas (v0.12.1), el pulido de escritorio (v0.13.0) y el de menos ruido (v0.14.0) |
 | datos-reciclaje (antes radar de reciclaje) | petróleo, línea panel2 | v0.23.0 | de aquí salieron la navegación lateral (v0.15.0), la línea panel2 (v0.21.0), `ElegirArchivo` (v0.22.0) y el acento petróleo (v0.23.0); componentes propios de una generación anterior (Tarjeta, Segmentado, Frescura) |
 | panel de proyectos (antes monitor de proyectos) | azul, línea consola | v0.36.0 | de aquí salió la línea consola (v0.28.0), sus piezas de sesión (v0.29.0), de revisión (v0.30.0), de permisos y programadas (v0.31.0), el Selector (v0.32.0), el cuadro que crece (v0.35.0) y el Selector que filtra (v0.36.0); la barra lateral (`Lateral.tsx`) y las páginas son del proyecto; componentes propios de una generación anterior (Tarjeta, Segmentado, Frescura) |
 | oportunidades | azul | v0.15.0 | componentes propios de una generación anterior (Tarjeta, Segmentado, Frescura) |
