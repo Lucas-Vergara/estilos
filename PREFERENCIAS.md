@@ -217,7 +217,7 @@ Revisé dos skills de diseño populares, [Impeccable](https://github.com/pbakaus
 ## Ideas por venir
 
 - **Línea para leer** (documentación, artículos, CV): la que falta junto a panel (operar), sitio (persuadir) y 3d/diseñadora (experiencia). Medida de 65ch, interlineado según el ancho, impresión. Puede ser la línea "documento" del CV.
-- **Portafolio propio**: hecho el 07-12-2026 (repo `portafolio`, línea sitio + 3d; ver la tabla de abajo). Pendiente: avatar o foto, y capturas internas de los sitios de demo de ozmo (con credenciales de admin) en vez de la página pública de Global Campus.
+- **Portafolio propio**: hecho el 07-12-2026 (repo `portafolio`, línea sitio + 3d; ver la tabla de abajo). Avatar con mi foto de perfil (la de LinkedIn, recortada a la cara). Pendiente: capturas internas de los sitios de demo de ozmo (con credenciales de admin) en vez de la página pública de Global Campus.
 
 ## Proyectos y su versión
 
