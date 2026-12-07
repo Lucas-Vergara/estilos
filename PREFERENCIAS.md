@@ -217,7 +217,7 @@ Revisé dos skills de diseño populares, [Impeccable](https://github.com/pbakaus
 ## Ideas por venir
 
 - **Línea para leer** (documentación, artículos, CV): la que falta junto a panel (operar), sitio (persuadir) y 3d/diseñadora (experiencia). Medida de 65ch, interlineado según el ancho, impresión. Puede ser la línea "documento" del CV.
-- **Portafolio propio**: línea sitio (oficial) para la presentación + casos de estudio con la línea panel adentro. Pendiente: avatar o foto, capturas de los sitios de demo de ozmo (con credenciales de admin), textos y proyectos reales.
+- **Portafolio propio**: hecho el 07-12-2026 (repo `portafolio`, línea sitio + 3d; ver la tabla de abajo). Pendiente: avatar o foto, y capturas internas de los sitios de demo de ozmo (con credenciales de admin) en vez de la página pública de Global Campus.
 
 ## Proyectos y su versión
 
@@ -239,6 +239,7 @@ Revisé dos skills de diseño populares, [Impeccable](https://github.com/pbakaus
 | afinador | — (línea luz sobre base.css verde, como pausa) | v0.25.0 | afinador de guitarra (17-11-2026): las seis cuerdas como luces menta que se encienden al quedar afinadas; medidor de cents y hoja de afinaciones propios en `src/estilos.css` |
 | proyecto-politico (web) | petróleo, línea panel2 | v0.27.0 | datos públicos de política en Chile (20-11-2026), pública; sección Gastos con tarjetas tocables que bajan un nivel (`.nodos`/`.nodo`) y barra apilada (`.apilada`) en `src/estilos.css`: candidatas a subir a panel2 |
 | club-natacion | línea club (paleta marea) para alumnos; petróleo, línea panel2 para la administración | v0.36.0 | demo para un club de natación (30-11-2026), dos páginas: `index.html` (club) y `admin.html` (panel2). La app de miembros de la línea club es una maqueta en un teléfono: la app real (pestañas abajo, tarjeta de clase con «Voy / No voy», chips de estado) es propia del proyecto (`src/alumno/estilos.css`, prefijo `a-`), candidata a subir a la línea club |
+| portafolio | — (línea sitio, paleta grafito; línea 3d en el hero) | v0.36.0 | mi portafolio (07-12-2026), https://lucas-vergara.github.io/portafolio/: experiencia, clientes y herramientas con `Proyecto` en marco de navegador; `Particulas3D` en el hero, cargada aparte; maquetas de los paneles privados de clientes con datos inventados en `src/maquetas.tsx` (estilos propios, prefijo `mq-`) |
 
 ### Fuera de la biblioteca (por decidir)
 
