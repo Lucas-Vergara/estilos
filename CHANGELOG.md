@@ -1,6 +1,6 @@
 # Cambios
 
-## Sin publicar
+## v0.37.0 — 2026-12-22
 
 - **`GraficoLinea` con `escala` y `escalaFija`** (de v0.25.1): varios gráficos con la misma amplitud en el eje Y.
 - **`MenuOpciones`** (línea panel): una opción de un gráfico o tabla que rara vez se cambia (p. ej. contra qué se compara) en un botón de texto gris junto al título que dice lo elegido («Comparar con: mes anterior ▾»), con un menú chico de opciones con ✓ y una nota por opción. Teclado: flecha abajo abre, flechas recorren, Escape cierra y devuelve el foco; un clic fuera cierra. Clases `.menu-opciones`, `-boton`, `-etiqueta`, `-lista` (`.derecha`/`.izquierda`), `-marca`. Nació en el mapa de calor del monitor Sodimac, cuando el cliente pidió colorear contra el mes anterior sin perder la comparación con el inicio del período.
