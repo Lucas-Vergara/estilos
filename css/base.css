@@ -326,6 +326,29 @@ tr:hover .boton-marca, .boton-marca:focus-visible, .boton-marca.activo { opacity
 .recharts-cartesian-axis-tick-value, .tooltip { font-variant-numeric: tabular-nums; }
 .grafico-cabecera { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
 .segmentado.segmentado-chico button { height: 24px; padding: 0 8px; font-size: var(--texto-xs); }
+/* Menú de opciones: una opción que rara vez se cambia (contra qué se compara), en texto gris junto al título */
+.menu-opciones { position: relative; flex: none; }
+.menu-opciones-boton {
+  display: inline-flex; align-items: center; gap: 4px; height: 24px; padding: 0 6px; margin-right: -6px;
+  font: inherit; font-size: var(--texto-xs); color: var(--tinta-2); background: none; border: 0; border-radius: var(--radio-campo);
+  cursor: pointer; white-space: nowrap; transition: background var(--dur-rapida), color var(--dur-rapida);
+}
+.menu-opciones-boton:hover, .menu-opciones-boton[aria-expanded="true"] { background: var(--superficie-3); color: var(--tinta); }
+.menu-opciones-boton svg { color: var(--tinta-3); }
+.menu-opciones-etiqueta { color: var(--tinta-3); }
+.menu-opciones-lista {
+  position: absolute; top: calc(100% + 4px); z-index: 20; min-width: 220px; max-width: 300px; padding: 4px;
+  background: var(--superficie); border: 1px solid var(--borde); border-radius: var(--radio-campo); box-shadow: var(--sombra-flotante);
+}
+.menu-opciones-lista.derecha { right: 0; } .menu-opciones-lista.izquierda { left: 0; }
+.menu-opciones-lista button {
+  display: grid; grid-template-columns: 14px 1fr; gap: 6px; width: 100%; padding: 6px 8px; text-align: left;
+  font: inherit; font-size: var(--texto-sm); color: var(--tinta); background: none; border: 0; border-radius: 4px; cursor: pointer;
+}
+.menu-opciones-lista button:hover, .menu-opciones-lista button:focus-visible { background: var(--superficie-3); outline: none; }
+.menu-opciones-lista button[aria-checked="true"] { font-weight: 600; }
+.menu-opciones-lista small { display: block; font-size: var(--texto-xs); font-weight: 400; color: var(--tinta-3); line-height: 1.4; margin-top: 1px; }
+.menu-opciones-marca { color: var(--acento); font-weight: 600; }
 
 /* Botón que se ve como enlace */
 .boton.boton-texto { border: 0; background: none; padding: 0; min-height: 0; margin-top: var(--e-2); font-size: var(--texto-sm); }

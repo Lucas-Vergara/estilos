@@ -116,6 +116,25 @@ export declare function Segmentado<T extends string | number>({ opciones, valor,
     /** Versión compacta sin etiqueta visible (la etiqueta queda para lectores de pantalla). */
     chico?: boolean;
 }): import("react").JSX.Element;
+/**
+ * Opción discreta de un gráfico o tabla (p. ej. contra qué se compara): un botón de texto gris que dice lo elegido
+ * («Comparar con: mes anterior ▾») y abre un menú chico con las opciones. Para lo que rara vez se cambia: no compite
+ * con el título ni con los filtros de la página, pero deja a la vista qué se está mirando.
+ */
+export declare function MenuOpciones<T extends string | number>({ etiqueta, opciones, valor, onChange, alinear }: {
+    /** Lo que se elige («Comparar con»): va delante de la opción elegida y nombra el menú para lectores de pantalla. */
+    etiqueta: string;
+    /** `texto` va en el botón; `nota`, una línea gris bajo la opción en el menú. */
+    opciones: {
+        valor: T;
+        texto: string;
+        nota?: string;
+    }[];
+    valor: T;
+    onChange: (v: T) => void;
+    /** Borde del botón con el que se alinea el menú. */
+    alinear?: "izquierda" | "derecha";
+}): import("react").JSX.Element;
 export interface Pestana<T extends string> {
     id: T;
     texto: string;

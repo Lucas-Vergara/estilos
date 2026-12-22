@@ -49,10 +49,39 @@ function escalaRedonda(datos, claves, marcas = 5) {
         ticks.push(Math.round(v));
     return { ticks };
 }
-export function GraficoLinea({ titulo, nota, acciones, alto = 200, datos, series, formato, formatoEje, cargando, desdeCero, escalonado, textoSinRespaldo = "Dato sin respaldo", cifra, tope, area, etiquetaFinal, marcas = 5 }) {
+/**
+ * Marcas de un eje de amplitud fija (`tramos` × `paso`), centrado en los valores y en múltiplos del paso (o de medio paso,
+ * si con múltiplos enteros no caben). Si la variación no cabe, el paso crece (×2, ×5, ×10…) y `ampliada` es true: conviene
+ * avisarlo junto al gráfico, porque ya no se compara a simple vista con los demás.
+ */
+export function escalaFija(valores, { paso, tramos }) {
+    const v = valores.filter((x) => typeof x === "number");
+    if (!v.length || !(paso > 0) || !(tramos > 0))
+        return undefined;
+    const min = Math.min(...v);
+    const max = Math.max(...v);
+    for (let potencia = 1; potencia < 1e9; potencia *= 10) {
+        for (const multiplo of [1, 2, 5]) {
+            const p = paso * multiplo * potencia;
+            for (const base of [p, p / 2]) {
+                const desde = Math.max(0, Math.round(((min + max) / 2 - (p * tramos) / 2) / base) * base);
+                // El redondeo puede dejar fuera un extremo: se prueban también las posiciones vecinas
+                const cabe = [desde, desde - base, desde + base].find((d) => d >= 0 && d <= min && d + p * tramos >= max);
+                if (cabe != null)
+                    return { ticks: Array.from({ length: tramos + 1 }, (_, i) => cabe + i * p), paso: p, ampliada: p !== paso };
+            }
+        }
+    }
+    return undefined;
+}
+export function GraficoLinea({ titulo, nota, acciones, alto = 200, datos, series, formato, formatoEje, cargando, desdeCero, escalonado, textoSinRespaldo = "Dato sin respaldo", cifra, tope, area, etiquetaFinal, marcas = 5, escala: fija }) {
     const id = useId();
     const unSoloPunto = datos.length === 1;
-    const escala = desdeCero ? undefined : escalaRedonda(datos, series.map((s) => s.clave), marcas);
+    const escala = desdeCero
+        ? undefined
+        : fija
+            ? escalaFija(datos.flatMap((d) => series.map((s) => d[s.clave])), fija)
+            : escalaRedonda(datos, series.map((s) => s.clave), marcas);
     const ultimoIndice = (clave) => datos.findLastIndex((d) => typeof d[clave] === "number");
     return (_jsxs("figure", { className: `grafico ${cifra != null ? "con-cifra" : ""} ${cargando && datos.length ? "cargando-suave" : ""}`, style: { margin: 0 }, children: [_jsxs("div", { className: "grafico-cabecera", children: [_jsx("h3", { children: titulo }), acciones] }), cifra != null && _jsx("div", { className: "grafico-cifra", children: cifra }), nota && _jsx("div", { className: "nota", children: nota }), series.length > 1 && (_jsx("div", { className: "leyenda", children: series.map((s) => (_jsxs("span", { children: [_jsx("i", { className: s.referencia ? "leyenda-referencia" : undefined, style: { background: s.referencia ? undefined : s.color, color: s.color } }), s.nombre] }, s.clave))) })), datos.length === 0 ? (cargando ? _jsx(EsqueletoGrafico, {}) : _jsx(Vacio, { icono: _jsx(IconoLinea, {}), titulo: "Sin datos en este per\u00EDodo", texto: "Prueba con un per\u00EDodo m\u00E1s largo." })) : (_jsx(ResponsiveContainer, { width: "100%", height: alto, children: _jsxs(ComposedChart, { data: datos, margin: { top: 8, right: etiquetaFinal || tope ? 64 : 12, bottom: 0, left: 0 }, children: [area && (_jsx("defs", { children: _jsxs("linearGradient", { id: `area${id}`, x1: "0", x2: "0", y1: "0", y2: "1", children: [_jsx("stop", { offset: "0", stopColor: series[0]?.color, stopOpacity: 0.16 }), _jsx("stop", { offset: "1", stopColor: series[0]?.color, stopOpacity: 0 })] }) })), _jsx(CartesianGrid, { stroke: "var(--grilla)", strokeDasharray: "2 4", vertical: false }), _jsx(XAxis, { dataKey: "fecha", tickFormatter: diaCorto, stroke: "var(--eje)", tick: { fill: "var(--tinta-3)", fontSize: 12 }, tickLine: false, minTickGap: 24 }), _jsx(YAxis, { tickFormatter: formatoEje ?? formato, stroke: "var(--eje)", tick: { fill: "var(--tinta-3)", fontSize: 12 }, tickLine: false, axisLine: false, width: 72, domain: escala ? [escala.ticks[0], escala.ticks.at(-1)] : [0, tope ? (max) => Math.max(max, tope.valor) : "auto"], ticks: escala?.ticks, tickCount: escala ? undefined : marcas, allowDecimals: false }), tope && (_jsx(ReferenceLine, { y: tope.valor, stroke: "var(--eje)", strokeDasharray: "4 4", label: { value: tope.etiqueta, position: "right", fill: "var(--tinta-3)", fontSize: 11 } })), area && series[0] && (_jsx(Area, { dataKey: series[0].clave, type: escalonado ? "stepAfter" : "monotone", fill: `url(#area${id})`, stroke: "none", connectNulls: true, isAnimationActive: false, tooltipType: "none", activeDot: false })), _jsx(Tooltip, { cursor: { stroke: "var(--eje)", strokeWidth: 1 }, content: _jsx(TooltipLinea, { series: series, formato: formato, textoSinRespaldo: textoSinRespaldo }), isAnimationActive: false }), [...series].sort((a, b) => Number(!!b.referencia) - Number(!!a.referencia)).map((s) => (_jsx(Line, { type: escalonado ? "stepAfter" : "monotone", dataKey: s.clave, name: s.nombre, stroke: s.color, strokeWidth: s.referencia ? 1.5 : 2, strokeDasharray: s.referencia ? "5 4" : undefined, strokeLinecap: "round", strokeLinejoin: "round", 
                             // Con pocos puntos se muestran marcadores; con muchos, solo al pasar el cursor (y el último, con etiquetaFinal).

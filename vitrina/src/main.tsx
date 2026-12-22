@@ -1,7 +1,7 @@
 import { StrictMode, useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
-  Ayuda, BotonDescarga, BotonTema, CreditoEstilos, Esqueleto, EsqueletoTabla, Estado, Frescura, Indicador, LineaTiempo, PanelPestana, Pestanas, Segmentado,
+  Ayuda, BotonDescarga, BotonTema, CreditoEstilos, Esqueleto, EsqueletoTabla, Estado, Frescura, Indicador, LineaTiempo, MenuOpciones, PanelPestana, Pestanas, Segmentado,
   AvisoRebote, ElegirArchivo, NavegacionLateral, ThOrden, Vacio, Variacion, ordenar, useOrden, type GrupoLateral, type PropsEnlaceLateral,
 } from "../../src";
 import { GraficoBanda, GraficoBarras, GraficoLinea, Sparkline } from "../../src/graficos";
@@ -16,6 +16,47 @@ import azul from "../../css/acentos/azul.css?inline";
 
 const ACENTOS = { verde, azul } as const;
 type Acento = keyof typeof ACENTOS;
+
+// Mapa de calor: precios inventados de cinco regiones en 28 días, comparados contra 7 días antes o contra el primer día
+const CALOR = ["Norte", "Centro", "Metropolitana", "Sur", "Austral"].map((region, r) => ({
+  region,
+  precios: Array.from({ length: 28 }, (_, d) => 10000 * (1 + (r - 2) * 0.02 * Math.floor(d / 7) + (d > 20 && r === 1 ? 0.09 : 0) - (d > 9 && d < 15 && r === 3 ? 0.04 : 0))),
+}));
+
+function claseCalor(v: number) {
+  const a = Math.abs(v);
+  if (a < 0.5) return "igual";
+  return `${v < 0 ? "baja" : "alza"}-${a >= 8 ? 3 : a >= 3 ? 2 : 1}`;
+}
+
+function DemoCalor() {
+  const [contra, setContra] = useState<"semana" | "inicio">("semana");
+  return (
+    <figure className="grafico" style={{ margin: 0 }}>
+      <div className="grafico-cabecera">
+        <h3>Cambios de precio por región</h3>
+        <MenuOpciones
+          etiqueta="Comparar con"
+          valor={contra}
+          onChange={setContra}
+          opciones={[
+            { valor: "semana", texto: "semana anterior", nota: "Cada día contra 7 días antes" },
+            { valor: "inicio", texto: "inicio del período", nota: "Cada día contra el primer día" },
+          ]}
+        />
+      </div>
+      <div className="calor" style={{ gridTemplateColumns: "minmax(64px, max-content) repeat(28, minmax(3px, 1fr))", marginTop: 12 }}>
+        {CALOR.map((f) => [
+          <span key={f.region} className="calor-fila-titulo">{f.region}</span>,
+          ...f.precios.map((p, d) => {
+            const base = contra === "inicio" ? f.precios[0] : d >= 7 ? f.precios[d - 7] : null;
+            return <span key={`${f.region}${d}`} className={`calor-celda ${base == null ? "vacia" : claseCalor((p / base - 1) * 100)}`} />;
+          }),
+        ])}
+      </div>
+    </figure>
+  );
+}
 
 function leerAcento(): Acento {
   try {
@@ -343,6 +384,10 @@ function Vitrina() {
             />
           </div>
         </section>
+
+        <Seccion id="calor" titulo="Mapa de calor con menú de opciones" nota="Filas × días con la paleta divergente. Contra qué se compara se elige en un menú discreto junto al título: texto gris que dice lo elegido, para una opción que rara vez se cambia.">
+          <DemoCalor />
+        </Seccion>
 
         <Seccion id="lateral" titulo="Navegación lateral" nota="Expandida o compacta (botón de menú), con grupos que se despliegan; el grupo de la página actual se marca aunque esté plegado. Bajo 900 px, panel sobre el contenido.">
           <DemoLateral />

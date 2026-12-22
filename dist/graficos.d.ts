@@ -50,8 +50,27 @@ interface PropsLinea {
     etiquetaFinal?: boolean;
     /** Cantidad de marcas del eje Y (por defecto 5). */
     marcas?: number;
+    /**
+     * Misma amplitud en varios gráficos: cada uno parte donde le toca, pero todos abarcan `tramos` tramos de `paso` (p. ej.
+     * 4 de $1.000), así una diferencia de $5 no se ve tan grande como una de $2.000. Ver `escalaFija`.
+     */
+    escala?: EscalaFija;
 }
-export declare function GraficoLinea({ titulo, nota, acciones, alto, datos, series, formato, formatoEje, cargando, desdeCero, escalonado, textoSinRespaldo, cifra, tope, area, etiquetaFinal, marcas }: PropsLinea): import("react").JSX.Element;
+export interface EscalaFija {
+    paso: number;
+    tramos: number;
+}
+/**
+ * Marcas de un eje de amplitud fija (`tramos` × `paso`), centrado en los valores y en múltiplos del paso (o de medio paso,
+ * si con múltiplos enteros no caben). Si la variación no cabe, el paso crece (×2, ×5, ×10…) y `ampliada` es true: conviene
+ * avisarlo junto al gráfico, porque ya no se compara a simple vista con los demás.
+ */
+export declare function escalaFija(valores: (number | null | undefined)[], { paso, tramos }: EscalaFija): {
+    ticks: number[];
+    paso: number;
+    ampliada: boolean;
+} | undefined;
+export declare function GraficoLinea({ titulo, nota, acciones, alto, datos, series, formato, formatoEje, cargando, desdeCero, escalonado, textoSinRespaldo, cifra, tope, area, etiquetaFinal, marcas, escala: fija }: PropsLinea): import("react").JSX.Element;
 export interface BarraDato {
     /** Identificador estable (p. ej. el nombre completo de la región). */
     id: string;

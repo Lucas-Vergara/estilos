@@ -1,5 +1,5 @@
 import { jsx as _jsx, jsxs as _jsxs, Fragment as _Fragment } from "react/jsx-runtime";
-import { Fragment, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import { fechaHora, haceCuanto, horasDesde } from "./fechas.js";
 // Componentes de la línea "panel". Las clases que usan están en css/base.css. Los gráficos (Recharts) están en graficos.tsx.
 /** Estado sí/no/sin dato: siempre ícono + texto, nunca solo color. */
@@ -90,6 +90,56 @@ export function Segmentado({ opciones, valor, onChange, etiqueta, chico }) {
     if (chico)
         return (_jsx("div", { className: "segmentado segmentado-chico", role: "group", "aria-label": etiqueta, children: opciones.map((o) => (_jsx("button", { type: "button", "aria-pressed": o.valor === valor, onClick: () => onChange(o.valor), children: o.texto }, o.valor))) }));
     return (_jsxs("div", { className: "campo", children: [etiqueta, _jsx("div", { className: "segmentado", role: "group", "aria-label": etiqueta, children: opciones.map((o) => (_jsx("button", { type: "button", "aria-pressed": o.valor === valor, onClick: () => onChange(o.valor), children: o.texto }, o.valor))) })] }));
+}
+// ---------- Menú de opciones ----------
+/**
+ * Opción discreta de un gráfico o tabla (p. ej. contra qué se compara): un botón de texto gris que dice lo elegido
+ * («Comparar con: mes anterior ▾») y abre un menú chico con las opciones. Para lo que rara vez se cambia: no compite
+ * con el título ni con los filtros de la página, pero deja a la vista qué se está mirando.
+ */
+export function MenuOpciones({ etiqueta, opciones, valor, onChange, alinear = "derecha" }) {
+    const [abierto, setAbierto] = useState(false);
+    const raiz = useRef(null);
+    const boton = useRef(null);
+    const elegida = opciones.find((o) => o.valor === valor);
+    useEffect(() => {
+        if (!abierto)
+            return;
+        const fuera = (e) => !raiz.current?.contains(e.target) && setAbierto(false);
+        document.addEventListener("pointerdown", fuera);
+        // Al abrir, el foco va a la opción elegida
+        raiz.current?.querySelector('[aria-checked="true"]')?.focus();
+        return () => document.removeEventListener("pointerdown", fuera);
+    }, [abierto]);
+    const cerrar = () => {
+        setAbierto(false);
+        boton.current?.focus();
+    };
+    const teclas = (e) => {
+        const items = [...(raiz.current?.querySelectorAll('[role="menuitemradio"]') ?? [])];
+        const i = items.indexOf(document.activeElement);
+        const ir = (j) => items[(j + items.length) % items.length]?.focus();
+        if (e.key === "Escape")
+            cerrar();
+        else if (e.key === "ArrowDown")
+            ir(i + 1);
+        else if (e.key === "ArrowUp")
+            ir(i - 1);
+        else if (e.key === "Home")
+            ir(0);
+        else if (e.key === "End")
+            ir(-1);
+        else if (e.key === "Tab")
+            setAbierto(false);
+        else
+            return;
+        if (e.key !== "Tab")
+            e.preventDefault();
+    };
+    return (_jsxs("div", { className: "menu-opciones", ref: raiz, onKeyDown: abierto ? teclas : undefined, children: [_jsxs("button", { ref: boton, type: "button", className: "menu-opciones-boton", "aria-haspopup": "menu", "aria-expanded": abierto, onClick: () => setAbierto(!abierto), onKeyDown: (e) => e.key === "ArrowDown" && !abierto && (e.preventDefault(), setAbierto(true)), children: [_jsxs("span", { className: "menu-opciones-etiqueta", children: [etiqueta, ":"] }), " ", elegida?.texto ?? "—", _jsx("svg", { width: "12", height: "12", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "2", strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": "true", children: _jsx("path", { d: "m6 9 6 6 6-6" }) })] }), abierto && (_jsx("div", { className: `menu-opciones-lista ${alinear}`, role: "menu", "aria-label": etiqueta, children: opciones.map((o) => (_jsxs("button", { type: "button", role: "menuitemradio", "aria-checked": o.valor === valor, tabIndex: -1, onClick: () => {
+                        onChange(o.valor);
+                        cerrar();
+                    }, children: [_jsx("span", { className: "menu-opciones-marca", "aria-hidden": "true", children: o.valor === valor ? "✓" : "" }), _jsxs("span", { children: [o.texto, o.nota && _jsx("small", { children: o.nota })] })] }, o.valor))) }))] }));
 }
 /**
  * Pestañas reales (cambian el contenido): role="tablist" con flechas, Inicio y Fin para moverse.

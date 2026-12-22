@@ -1,4 +1,4 @@
-import { Fragment, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
+import { Fragment, useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
 import { fechaHora, haceCuanto, horasDesde } from "./fechas.js";
 import type { Direccion, Orden } from "./orden.js";
 
@@ -268,6 +268,98 @@ export function Segmentado<T extends string | number>({ opciones, valor, onChang
           </button>
         ))}
       </div>
+    </div>
+  );
+}
+
+// ---------- Menú de opciones ----------
+
+/**
+ * Opción discreta de un gráfico o tabla (p. ej. contra qué se compara): un botón de texto gris que dice lo elegido
+ * («Comparar con: mes anterior ▾») y abre un menú chico con las opciones. Para lo que rara vez se cambia: no compite
+ * con el título ni con los filtros de la página, pero deja a la vista qué se está mirando.
+ */
+export function MenuOpciones<T extends string | number>({ etiqueta, opciones, valor, onChange, alinear = "derecha" }: {
+  /** Lo que se elige («Comparar con»): va delante de la opción elegida y nombra el menú para lectores de pantalla. */
+  etiqueta: string;
+  /** `texto` va en el botón; `nota`, una línea gris bajo la opción en el menú. */
+  opciones: { valor: T; texto: string; nota?: string }[];
+  valor: T;
+  onChange: (v: T) => void;
+  /** Borde del botón con el que se alinea el menú. */
+  alinear?: "izquierda" | "derecha";
+}) {
+  const [abierto, setAbierto] = useState(false);
+  const raiz = useRef<HTMLDivElement>(null);
+  const boton = useRef<HTMLButtonElement>(null);
+  const elegida = opciones.find((o) => o.valor === valor);
+
+  useEffect(() => {
+    if (!abierto) return;
+    const fuera = (e: PointerEvent) => !raiz.current?.contains(e.target as Node) && setAbierto(false);
+    document.addEventListener("pointerdown", fuera);
+    // Al abrir, el foco va a la opción elegida
+    raiz.current?.querySelector<HTMLElement>('[aria-checked="true"]')?.focus();
+    return () => document.removeEventListener("pointerdown", fuera);
+  }, [abierto]);
+
+  const cerrar = () => {
+    setAbierto(false);
+    boton.current?.focus();
+  };
+  const teclas = (e: KeyboardEvent<HTMLDivElement>) => {
+    const items = [...(raiz.current?.querySelectorAll<HTMLElement>('[role="menuitemradio"]') ?? [])];
+    const i = items.indexOf(document.activeElement as HTMLElement);
+    const ir = (j: number) => items[(j + items.length) % items.length]?.focus();
+    if (e.key === "Escape") cerrar();
+    else if (e.key === "ArrowDown") ir(i + 1);
+    else if (e.key === "ArrowUp") ir(i - 1);
+    else if (e.key === "Home") ir(0);
+    else if (e.key === "End") ir(-1);
+    else if (e.key === "Tab") setAbierto(false);
+    else return;
+    if (e.key !== "Tab") e.preventDefault();
+  };
+
+  return (
+    <div className="menu-opciones" ref={raiz} onKeyDown={abierto ? teclas : undefined}>
+      <button
+        ref={boton}
+        type="button"
+        className="menu-opciones-boton"
+        aria-haspopup="menu"
+        aria-expanded={abierto}
+        onClick={() => setAbierto(!abierto)}
+        onKeyDown={(e) => e.key === "ArrowDown" && !abierto && (e.preventDefault(), setAbierto(true))}
+      >
+        <span className="menu-opciones-etiqueta">{etiqueta}:</span> {elegida?.texto ?? "—"}
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="m6 9 6 6 6-6" />
+        </svg>
+      </button>
+      {abierto && (
+        <div className={`menu-opciones-lista ${alinear}`} role="menu" aria-label={etiqueta}>
+          {opciones.map((o) => (
+            <button
+              key={o.valor}
+              type="button"
+              role="menuitemradio"
+              aria-checked={o.valor === valor}
+              tabIndex={-1}
+              onClick={() => {
+                onChange(o.valor);
+                cerrar();
+              }}
+            >
+              <span className="menu-opciones-marca" aria-hidden="true">{o.valor === valor ? "✓" : ""}</span>
+              <span>
+                {o.texto}
+                {o.nota && <small>{o.nota}</small>}
+              </span>
+            </button>
+          ))}
+        </div>
+      )}
     </div>
   );
 }

@@ -16,6 +16,7 @@ Lo que me gusta, lo que descarté y por qué. Claude lo lee antes de diseñar al
 - **Pestañas fijas** bajo la barra, con los filtros a la derecha.
 - Escala tipográfica cerrada (7 tamaños) y espaciado en múltiplos de 4.
 - **Página ancha en escritorio** (1440 px, desde v0.13.0) con la barra superior alineada al contenido: 1200 px dejaba demasiado margen a los lados en un panel con gráficos.
+- **Opciones que rara vez se cambian, sin ruido (22-12-2026, `MenuOpciones`)**: en vez de un segmentado o un interruptor a la vista, un texto gris junto al título que dice lo elegido y abre un menú chico. Lo pedí para el mapa de calor del monitor Sodimac (comparar con el mes anterior o con el inicio del período): el estado queda a la vista sin competir con el gráfico.
 - **Cifras y títulos con peso 650** e interletrado cerrado; chips de contorno para listas largas de nombres; en los gráficos de barras, solo el máximo en color pleno cuando ayuda a leer el hallazgo.
 - **Menos ruido (v0.14.0)**: la nota bajo un título dice el hallazgo y la metodología va en (i); los indicadores en una sola tarjeta; los cambios como línea de tiempo con la fecha a la izquierda; la cifra de hoy al final de la línea; tablas agrupadas en vez de repetir la región; columnas que no discriminan, fuera.
 - **Navegación lateral al estilo MUI (v0.15.0)** cuando hay varias áreas con secciones: expandible o compacta (solo íconos), con submenús plegados al inicio, y la misma pieza que la barra superior (mismo fondo y borde). Reemplazó las dos filas de pestañas (áreas y secciones), que se veían raras.
